@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { ArrowLeft, Save, Loader2, ChevronDown, Zap, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -44,6 +45,7 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
   onAgentCreated,
   className,
 }) => {
+  const { t } = useTranslation();
   const [name, setName] = useState(agent?.name || "");
   const [selectedIcon, setSelectedIcon] = useState<AgentIconName>((agent?.icon as AgentIconName) || "bot");
   const [systemPrompt, setSystemPrompt] = useState(agent?.system_prompt || "");
@@ -143,10 +145,10 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
               </motion.div>
               <div>
                 <h1 className="text-heading-1">
-                  {isEditMode ? "Edit Agent" : "Create New Agent"}
+                  {isEditMode ? t('editAgent', 'Edit Agent') : t('createNewAgent', 'Create New Agent')}
                 </h1>
                 <p className="mt-1 text-body-small text-muted-foreground">
-                  {isEditMode ? "Update your Claude Code agent configuration" : "Configure a new Claude Code agent"}
+                  {isEditMode ? t('updateAgentConfig', 'Update your Claude Code agent configuration') : t('configureNewAgent', 'Configure a new Claude Code agent')}
                 </p>
               </div>
             </div>
@@ -163,12 +165,12 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
                 {saving ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Saving...
+                    {t('saving', 'Saving...')}
                   </>
                 ) : (
                   <>
                     <Save className="mr-2 h-4 w-4" />
-                    Save Agent
+                    {t('saveAgent', 'Save Agent')}
                   </>
                 )}
               </Button>
@@ -237,7 +239,7 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
 
               {/* Model Selection */}
               <div className="space-y-2 mt-4">
-                <Label className="text-caption text-muted-foreground">Model</Label>
+                <Label className="text-caption text-muted-foreground">{t('model', 'Model')}</Label>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <motion.button
                     type="button"
@@ -258,7 +260,7 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
                       )} />
                       <div className="text-left">
                         <div className="text-body-small font-medium">Claude 4 Sonnet</div>
-                        <div className="text-caption text-muted-foreground">Faster, efficient for most tasks</div>
+                        <div className="text-caption text-muted-foreground">{t('fasterEfficientForMostTasks', 'Faster, efficient for most tasks')}</div>
                       </div>
                     </div>
                   </motion.button>
@@ -282,7 +284,7 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
                       )} />
                       <div className="text-left">
                         <div className="text-body-small font-medium">Claude 4 Opus</div>
-                        <div className="text-caption text-muted-foreground">More capable, better for complex tasks</div>
+                        <div className="text-caption text-muted-foreground">{t('moreCapableForComplexTasks', 'More capable, better for complex tasks')}</div>
                       </div>
                     </div>
                   </motion.button>
@@ -292,9 +294,9 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
 
             {/* Configuration */}
             <Card className="p-5">
-              <h3 className="text-heading-4 mb-4">Configuration</h3>
+              <h3 className="text-heading-4 mb-4">{t('configuration', 'Configuration')}</h3>
               <div className="space-y-2">
-                <Label htmlFor="default-task" className="text-caption text-muted-foreground">Default Task (Optional)</Label>
+                <Label htmlFor="default-task" className="text-caption text-muted-foreground">{t('defaultTaskOptional', 'Default Task (Optional)')}</Label>
                 <Input
                   id="default-task"
                   type="text"
@@ -312,9 +314,9 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
             {/* System Prompt */}
             <Card className="p-5">
               <div className="mb-4">
-                <h3 className="text-heading-4 mb-1">System Prompt</h3>
+                <h3 className="text-heading-4 mb-1">{t('systemPrompt', 'System Prompt')}</h3>
                 <p className="text-caption text-muted-foreground">
-                  Define the behavior and capabilities of your Claude Code agent
+                  {t('defineAgentBehavior', 'Define the behavior and capabilities of your Claude Code agent')}
                 </p>
               </div>
               <div className="rounded-md border border-border overflow-hidden" data-color-mode="dark">

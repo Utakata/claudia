@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Plus, 
@@ -61,6 +63,7 @@ interface EnvironmentVariable {
 export const Settings: React.FC<SettingsProps> = ({
   className,
 }) => {
+  const { t } = useTranslation();
   const [settings, setSettings] = useState<ClaudeSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -343,9 +346,9 @@ export const Settings: React.FC<SettingsProps> = ({
         <div className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-heading-1">Settings</h1>
+              <h1 className="text-heading-1">{t('settings', 'Settings')}</h1>
               <p className="mt-1 text-body-small text-muted-foreground">
-                Configure Claude Code preferences
+                {t('configureClaudeCodePreferences', 'Configure Claude Code preferences')}
               </p>
             </div>
             <motion.div
@@ -360,12 +363,12 @@ export const Settings: React.FC<SettingsProps> = ({
                 {saving ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Saving...
+                    {t('saving', 'Saving...')}
                   </>
                 ) : (
                   <>
                     <Save className="mr-2 h-4 w-4" />
-                    Save Settings
+                    {t('saveSettings', 'Save Settings')}
                   </>
                 )}
               </Button>
@@ -398,29 +401,65 @@ export const Settings: React.FC<SettingsProps> = ({
         <div className="flex-1 overflow-y-auto p-6">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid grid-cols-8 w-full mb-6 h-auto p-1">
-              <TabsTrigger value="general" className="py-2.5 px-3">General</TabsTrigger>
-              <TabsTrigger value="permissions" className="py-2.5 px-3">Permissions</TabsTrigger>
-              <TabsTrigger value="environment" className="py-2.5 px-3">Environment</TabsTrigger>
-              <TabsTrigger value="advanced" className="py-2.5 px-3">Advanced</TabsTrigger>
-              <TabsTrigger value="hooks" className="py-2.5 px-3">Hooks</TabsTrigger>
-              <TabsTrigger value="commands" className="py-2.5 px-3">Commands</TabsTrigger>
-              <TabsTrigger value="storage" className="py-2.5 px-3">Storage</TabsTrigger>
-              <TabsTrigger value="proxy" className="py-2.5 px-3">Proxy</TabsTrigger>
+              <TabsTrigger value="general" className="py-2.5 px-3">{t('general', 'General')}</TabsTrigger>
+              <TabsTrigger value="permissions" className="py-2.5 px-3">{t('permissions', 'Permissions')}</TabsTrigger>
+              <TabsTrigger value="environment" className="py-2.5 px-3">{t('environment', 'Environment')}</TabsTrigger>
+              <TabsTrigger value="advanced" className="py-2.5 px-3">{t('advanced', 'Advanced')}</TabsTrigger>
+              <TabsTrigger value="hooks" className="py-2.5 px-3">{t('hooks', 'Hooks')}</TabsTrigger>
+              <TabsTrigger value="commands" className="py-2.5 px-3">{t('commands', 'Commands')}</TabsTrigger>
+              <TabsTrigger value="storage" className="py-2.5 px-3">{t('storage', 'Storage')}</TabsTrigger>
+              <TabsTrigger value="proxy" className="py-2.5 px-3">{t('proxy', 'Proxy')}</TabsTrigger>
             </TabsList>
             
             {/* General Settings */}
             <TabsContent value="general" className="space-y-6 mt-6">
               <Card className="p-6 space-y-6">
                 <div>
-                  <h3 className="text-heading-4 mb-4">General Settings</h3>
+                  <h3 className="text-heading-4 mb-4">{t('generalSettings', 'General Settings')}</h3>
                   
                   <div className="space-y-4">
+                    {/* Language Selector */}
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label>{t('language', 'Language')}</Label>
+                        <p className="text-caption text-muted-foreground mt-1">
+                          {t('chooseYourLanguage', 'Choose your preferred language')}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1 p-1 bg-muted/30 rounded-lg">
+                        <button
+                          onClick={() => i18n.changeLanguage('en')}
+                          className={cn(
+                            "flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all",
+                            i18n.language === 'en'
+                              ? "bg-background shadow-sm"
+                              : "hover:bg-background/50"
+                          )}
+                        >
+                          {i18n.language === 'en' && <Check className="h-3 w-3" />}
+                          English
+                        </button>
+                        <button
+                          onClick={() => i18n.changeLanguage('ja')}
+                          className={cn(
+                            "flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all",
+                            i18n.language === 'ja'
+                              ? "bg-background shadow-sm"
+                              : "hover:bg-background/50"
+                          )}
+                        >
+                          {i18n.language === 'ja' && <Check className="h-3 w-3" />}
+                          日本語
+                        </button>
+                      </div>
+                    </div>
+
                     {/* Theme Selector */}
                     <div className="flex items-center justify-between">
                       <div>
-                        <Label>Theme</Label>
+                        <Label>{t('theme', 'Theme')}</Label>
                         <p className="text-caption text-muted-foreground mt-1">
-                          Choose your preferred color theme
+                          {t('chooseYourTheme', 'Choose your preferred color theme')}
                         </p>
                       </div>
                       <div className="flex items-center gap-1 p-1 bg-muted/30 rounded-lg">
@@ -605,9 +644,9 @@ export const Settings: React.FC<SettingsProps> = ({
                     {/* Include Co-authored By */}
                     <div className="flex items-center justify-between">
                       <div className="space-y-0.5 flex-1">
-                        <Label htmlFor="coauthored">Include "Co-authored by Claude"</Label>
+                        <Label htmlFor="coauthored">{t('includeCoAuthored', 'Include "Co-authored by Claude"')}</Label>
                         <p className="text-caption text-muted-foreground">
-                          Add Claude attribution to git commits and pull requests
+                          {t('addClaudeAttribution', 'Add Claude attribution to git commits and pull requests')}
                         </p>
                       </div>
                       <Switch
@@ -620,9 +659,9 @@ export const Settings: React.FC<SettingsProps> = ({
                     {/* Verbose Output */}
                     <div className="flex items-center justify-between">
                       <div className="space-y-0.5 flex-1">
-                        <Label htmlFor="verbose">Verbose Output</Label>
+                        <Label htmlFor="verbose">{t('verboseOutput', 'Verbose Output')}</Label>
                         <p className="text-caption text-muted-foreground">
-                          Show full bash and command outputs
+                          {t('showFullBash', 'Show full bash and command outputs')}
                         </p>
                       </div>
                       <Switch
@@ -636,9 +675,9 @@ export const Settings: React.FC<SettingsProps> = ({
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex-1">
-                          <Label htmlFor="cleanup">Chat Transcript Retention (days)</Label>
+                          <Label htmlFor="cleanup">{t('chatTranscriptRetention', 'Chat Transcript Retention (days)')}</Label>
                           <p className="text-caption text-muted-foreground mt-1">
-                            How long to retain chat transcripts locally (default: 30 days)
+                            {t('howLongToRetain', 'How long to retain chat transcripts locally (default: 30 days)')}
                           </p>
                         </div>
                         <Input
@@ -677,9 +716,9 @@ export const Settings: React.FC<SettingsProps> = ({
                     {/* Analytics Toggle */}
                     <div className="flex items-center justify-between">
                       <div className="space-y-1">
-                        <Label htmlFor="analytics-enabled">Enable Analytics</Label>
+                        <Label htmlFor="analytics-enabled">{t('enableAnalytics', 'Enable Analytics')}</Label>
                         <p className="text-caption text-muted-foreground">
-                          Help improve Claudia by sharing anonymous usage data
+                          {t('helpImproveClaudia', 'Help improve Claudia by sharing anonymous usage data')}
                         </p>
                       </div>
                       <Switch
@@ -709,11 +748,11 @@ export const Settings: React.FC<SettingsProps> = ({
                         <div className="flex gap-2">
                           <Shield className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
                           <div className="space-y-1">
-                            <p className="text-xs font-medium text-foreground">Your privacy is protected</p>
+                            <p className="text-xs font-medium text-foreground">{t('privacyProtected', 'Your privacy is protected')}</p>
                             <ul className="text-xs text-muted-foreground space-y-0.5">
-                              <li>• No personal information or file contents collected</li>
-                              <li>• All data is anonymous with random IDs</li>
-                              <li>• You can disable analytics at any time</li>
+                              <li>• {t('noPersonalInfo', 'No personal information or file contents collected')}</li>
+                              <li>• {t('allDataAnonymous', 'All data is anonymous with random IDs')}</li>
+                              <li>• {t('canDisableAnalytics', 'You can disable analytics at any time')}</li>
                             </ul>
                           </div>
                         </div>
@@ -723,9 +762,9 @@ export const Settings: React.FC<SettingsProps> = ({
                     {/* Tab Persistence Toggle */}
                     <div className="flex items-center justify-between">
                       <div className="space-y-1">
-                        <Label htmlFor="tab-persistence">Remember Open Tabs</Label>
+                        <Label htmlFor="tab-persistence">{t('rememberOpenTabs', 'Remember Open Tabs')}</Label>
                         <p className="text-caption text-muted-foreground">
-                          Restore your tabs when you restart the app
+                          {t('restoreTabs', 'Restore your tabs when you restart the app')}
                         </p>
                       </div>
                       <Switch
@@ -748,9 +787,9 @@ export const Settings: React.FC<SettingsProps> = ({
                     {/* Startup Intro Toggle */}
                     <div className="flex items-center justify-between">
                       <div className="space-y-1">
-                        <Label htmlFor="startup-intro">Show Welcome Intro on Startup</Label>
+                        <Label htmlFor="startup-intro">{t('showWelcomeIntro', 'Show Welcome Intro on Startup')}</Label>
                         <p className="text-caption text-muted-foreground">
-                          Display a brief welcome animation when the app launches
+                          {t('displayWelcomeAnimation', 'Display a brief welcome animation when the app launches')}
                         </p>
                       </div>
                       <Switch
@@ -783,16 +822,16 @@ export const Settings: React.FC<SettingsProps> = ({
               <Card className="p-6">
                 <div className="space-y-6">
                   <div>
-                    <h3 className="text-heading-4 mb-2">Permission Rules</h3>
+                    <h3 className="text-heading-4 mb-2">{t('permissionRules', 'Permission Rules')}</h3>
                     <p className="text-body-small text-muted-foreground mb-4">
-                      Control which tools Claude Code can use without manual approval
+                      {t('controlToolUsage', 'Control which tools Claude Code can use without manual approval')}
                     </p>
                   </div>
                   
                   {/* Allow Rules */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <Label className="text-label text-green-500">Allow Rules</Label>
+                      <Label className="text-label text-green-500">{t('allowRules', 'Allow Rules')}</Label>
                       <Button
                         variant="outline"
                         size="sm"
@@ -800,13 +839,13 @@ export const Settings: React.FC<SettingsProps> = ({
                         className="gap-2 hover:border-green-500/50 hover:text-green-500"
                       >
                         <Plus className="h-3 w-3" />
-                        Add Rule
+                        {t('addRule', 'Add Rule')}
                       </Button>
                     </div>
                     <div className="space-y-2">
                       {allowRules.length === 0 ? (
                         <p className="text-xs text-muted-foreground py-2">
-                          No allow rules configured. Claude will ask for approval for all tools.
+                          {t('noAllowRulesConfigured', 'No allow rules configured. Claude will ask for approval for all tools.')}
                         </p>
                       ) : (
                         allowRules.map((rule) => (
@@ -840,7 +879,7 @@ export const Settings: React.FC<SettingsProps> = ({
                   {/* Deny Rules */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <Label className="text-label text-red-500">Deny Rules</Label>
+                      <Label className="text-label text-red-500">{t('denyRules', 'Deny Rules')}</Label>
                       <Button
                         variant="outline"
                         size="sm"
@@ -848,13 +887,13 @@ export const Settings: React.FC<SettingsProps> = ({
                         className="gap-2 hover:border-red-500/50 hover:text-red-500"
                       >
                         <Plus className="h-3 w-3" />
-                        Add Rule
+                        {t('addRule', 'Add Rule')}
                       </Button>
                     </div>
                     <div className="space-y-2">
                       {denyRules.length === 0 ? (
                         <p className="text-xs text-muted-foreground py-2">
-                          No deny rules configured.
+                          {t('noDenyRulesConfigured', 'No deny rules configured.')}
                         </p>
                       ) : (
                         denyRules.map((rule) => (
@@ -887,14 +926,14 @@ export const Settings: React.FC<SettingsProps> = ({
                   
                   <div className="pt-2 space-y-2">
                     <p className="text-xs text-muted-foreground">
-                      <strong>Examples:</strong>
+                      <strong>{t('examples', 'Examples:')}</strong>
                     </p>
                     <ul className="text-caption text-muted-foreground space-y-1 ml-4">
-                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Bash</code> - Allow all bash commands</li>
-                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Bash(npm run build)</code> - Allow exact command</li>
-                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Bash(npm run test:*)</code> - Allow commands with prefix</li>
-                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Read(~/.zshrc)</code> - Allow reading specific file</li>
-                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Edit(docs/**)</code> - Allow editing files in docs directory</li>
+                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Bash</code> - {t('allowAllBash', 'Allow all bash commands')}</li>
+                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Bash(npm run build)</code> - {t('allowExactCommand', 'Allow exact command')}</li>
+                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Bash(npm run test:*)</code> - {t('allowCommandsWithPrefix', 'Allow commands with prefix')}</li>
+                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Read(~/.zshrc)</code> - {t('allowReadingSpecificFile', 'Allow reading specific file')}</li>
+                      <li>• <code className="px-1 py-0.5 rounded bg-green-500/10 text-green-600 dark:text-green-400">Edit(docs/**)</code> - {t('allowEditingFilesInDir', 'Allow editing files in docs directory')}</li>
                     </ul>
                   </div>
                 </div>
@@ -907,9 +946,9 @@ export const Settings: React.FC<SettingsProps> = ({
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-heading-4">Environment Variables</h3>
+                      <h3 className="text-heading-4">{t('environmentVariables', 'Environment Variables')}</h3>
                       <p className="text-sm text-muted-foreground mt-1">
-                        Environment variables applied to every Claude Code session
+                        {t('envVarsAppliedToSessions', 'Environment variables applied to every Claude Code session')}
                       </p>
                     </div>
                     <Button
@@ -919,7 +958,7 @@ export const Settings: React.FC<SettingsProps> = ({
                       className="gap-2"
                     >
                       <Plus className="h-3 w-3" />
-                      Add Variable
+                      {t('addVariable', 'Add Variable')}
                     </Button>
                   </div>
                   
@@ -964,7 +1003,7 @@ export const Settings: React.FC<SettingsProps> = ({
                   
                   <div className="pt-2 space-y-2">
                     <p className="text-xs text-muted-foreground">
-                      <strong>Common variables:</strong>
+                      <strong>{t('commonVariables', 'Common variables:')}</strong>
                     </p>
                     <ul className="text-caption text-muted-foreground space-y-1 ml-4">
                       <li>• <code className="px-1 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400">CLAUDE_CODE_ENABLE_TELEMETRY</code> - Enable/disable telemetry (0 or 1)</li>
@@ -980,15 +1019,15 @@ export const Settings: React.FC<SettingsProps> = ({
               <Card className="p-6">
                 <div className="space-y-6">
                   <div>
-                    <h3 className="text-base font-semibold mb-4">Advanced Settings</h3>
+                    <h3 className="text-base font-semibold mb-4">{t('advancedSettings', 'Advanced Settings')}</h3>
                     <p className="text-sm text-muted-foreground mb-6">
-                      Additional configuration options for advanced users
+                      {t('additionalConfigOptions', 'Additional configuration options for advanced users')}
                     </p>
                   </div>
                   
                   {/* API Key Helper */}
                   <div className="space-y-2">
-                    <Label htmlFor="apiKeyHelper">API Key Helper Script</Label>
+                    <Label htmlFor="apiKeyHelper">{t('apiKeyHelperScript', 'API Key Helper Script')}</Label>
                     <Input
                       id="apiKeyHelper"
                       placeholder="/path/to/generate_api_key.sh"
@@ -996,18 +1035,18 @@ export const Settings: React.FC<SettingsProps> = ({
                       onChange={(e) => updateSetting("apiKeyHelper", e.target.value || undefined)}
                     />
                     <p className="text-xs text-muted-foreground">
-                      Custom script to generate auth values for API requests
+                      {t('customScriptToGenerateAuth', 'Custom script to generate auth values for API requests')}
                     </p>
                   </div>
                   
                   {/* Raw JSON Editor */}
                   <div className="space-y-2">
-                    <Label>Raw Settings (JSON)</Label>
+                    <Label>{t('rawSettingsJson', 'Raw Settings (JSON)')}</Label>
                     <div className="p-3 rounded-md bg-muted font-mono text-xs overflow-x-auto whitespace-pre-wrap">
                       <pre>{JSON.stringify(settings, null, 2)}</pre>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      This shows the raw JSON that will be saved to ~/.claude/settings.json
+                      {t('showsRawJson', 'This shows the raw JSON that will be saved to ~/.claude/settings.json')}
                     </p>
                   </div>
                 </div>
@@ -1019,10 +1058,9 @@ export const Settings: React.FC<SettingsProps> = ({
               <Card className="p-6">
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-base font-semibold mb-2">User Hooks</h3>
+                    <h3 className="text-base font-semibold mb-2">{t('userHooks', 'User Hooks')}</h3>
                     <p className="text-body-small text-muted-foreground mb-4">
-                      Configure hooks that apply to all Claude Code sessions for your user account.
-                      These are stored in <code className="mx-1 px-2 py-1 bg-muted rounded text-xs">~/.claude/settings.json</code>
+                      {t('configureHooksForAllSessions', 'Configure hooks that apply to all Claude Code sessions for your user account. These are stored in ~/.claude/settings.json')}
                     </p>
                   </div>
                   

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Plus, Terminal, Globe, Trash2, Info, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,6 +35,7 @@ export const MCPAddServer: React.FC<MCPAddServerProps> = ({
   onServerAdded,
   onError,
 }) => {
+  const { t } = useTranslation();
   const [transport, setTransport] = useState<"stdio" | "sse">("stdio");
   const [saving, setSaving] = useState(false);
   
@@ -273,9 +275,9 @@ export const MCPAddServer: React.FC<MCPAddServerProps> = ({
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h3 className="text-base font-semibold">Add MCP Server</h3>
+        <h3 className="text-base font-semibold">{t('addMcpServer', 'Add MCP Server')}</h3>
         <p className="text-sm text-muted-foreground mt-1">
-          Configure a new Model Context Protocol server
+          {t('configureNewMcpServer', 'Configure a new Model Context Protocol server')}
         </p>
       </div>
 
@@ -283,11 +285,11 @@ export const MCPAddServer: React.FC<MCPAddServerProps> = ({
         <TabsList className="grid w-full grid-cols-2 max-w-sm mb-6">
           <TabsTrigger value="stdio" className="gap-2">
             <Terminal className="h-4 w-4 text-amber-500" />
-            Stdio
+            {t('stdio', 'Stdio')}
           </TabsTrigger>
           <TabsTrigger value="sse" className="gap-2">
             <Globe className="h-4 w-4 text-emerald-500" />
-            SSE
+            {t('sse', 'SSE')}
           </TabsTrigger>
         </TabsList>
 
@@ -296,7 +298,7 @@ export const MCPAddServer: React.FC<MCPAddServerProps> = ({
           <Card className="p-6 space-y-6">
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="stdio-name">Server Name</Label>
+                <Label htmlFor="stdio-name">{t('serverName', 'Server Name')}</Label>
                 <Input
                   id="stdio-name"
                   placeholder="my-server"
@@ -309,7 +311,7 @@ export const MCPAddServer: React.FC<MCPAddServerProps> = ({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="stdio-command">Command</Label>
+                <Label htmlFor="stdio-command">{t('command', 'Command')}</Label>
                 <Input
                   id="stdio-command"
                   placeholder="/path/to/server"
@@ -323,7 +325,7 @@ export const MCPAddServer: React.FC<MCPAddServerProps> = ({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="stdio-args">Arguments (optional)</Label>
+                <Label htmlFor="stdio-args">{t('argumentsOptional', 'Arguments (optional)')}</Label>
                 <Input
                   id="stdio-args"
                   placeholder="arg1 arg2 arg3"

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Settings, Minus, Square, X, Bot, BarChart3, FileText, Network, Info, MoreVertical } from 'lucide-react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
@@ -21,6 +22,7 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
   onMCPClick,
   onInfoClick
 }) => {
+  const { t } = useTranslation();
   const [isHovered, setIsHovered] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -209,7 +211,7 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
                       className="w-full px-4 py-2 text-left text-sm hover:bg-accent hover:text-accent-foreground transition-colors flex items-center gap-3"
                     >
                       <FileText size={14} />
-                      <span>CLAUDE.md</span>
+                      <span>{t('claudeMd', 'CLAUDE.md')}</span>
                     </button>
                   )}
                   
@@ -222,7 +224,7 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
                       className="w-full px-4 py-2 text-left text-sm hover:bg-accent hover:text-accent-foreground transition-colors flex items-center gap-3"
                     >
                       <Network size={14} />
-                      <span>MCP Servers</span>
+                      <span>{t('mcpServers', 'MCP Servers')}</span>
                     </button>
                   )}
                   
@@ -235,7 +237,7 @@ export const CustomTitlebar: React.FC<CustomTitlebarProps> = ({
                       className="w-full px-4 py-2 text-left text-sm hover:bg-accent hover:text-accent-foreground transition-colors flex items-center gap-3"
                     >
                       <Info size={14} />
-                      <span>About</span>
+                      <span>{t('about', 'About')}</span>
                     </button>
                   )}
                 </div>
